@@ -1,0 +1,26 @@
+@{
+    ViewBag.Title = "Update Request Status";
+}
+
+<h2>Update Request Status</h2>
+
+@using (Html.BeginForm("UpdateStatus", "ServiceRequest", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" value="@ViewBag.RequestId" />
+
+    <p>Status</p>
+    <select name="status">
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+    </select>
+
+    <br />
+    <br />
+    <input type="submit" value="Update Status" />
+}
+
+<p>
+    @Html.ActionLink("Back to List", "Index")
+</p>

@@ -1,0 +1,17 @@
+CREATE DATABASE SmartCampusDB;
+GO
+
+USE SmartCampusDB;
+GO
+
+CREATE TABLE ServiceRequests (
+    RequestId INT PRIMARY KEY IDENTITY(1,1),
+    StudentName NVARCHAR(100) NOT NULL,
+    Department NVARCHAR(100) NOT NULL,
+    ServiceType NVARCHAR(100) NOT NULL,
+    Description NVARCHAR(MAX) NOT NULL,
+    Priority NVARCHAR(50) NOT NULL,
+    Status NVARCHAR(50) NOT NULL DEFAULT 'Pending',
+    RequestDate DATETIME NOT NULL DEFAULT GETDATE()
+);
+GO
